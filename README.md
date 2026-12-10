@@ -60,7 +60,7 @@ Do not commit real `prod.yml` or paste secret values into docs.
 | POST | `/api/v1/openvpn/profiles` | Create client via host `openvpn.sh` | High |
 | DELETE | `/api/v1/openvpn/profiles` | Revoke + delete profile | High |
 
-Full route notes, auth quirks, and side effects: [`goserver/README.md`](goserver/README.md).
+Field names, status codes, and restart timing: [`goserver/README.md`](goserver/README.md) (`Call shapes`). `models.User` has no `json` tags, so responses use `Username`, `Password`, `PasswordHashed`, and `PSKSecret`. Creating a user does **not** restart IPsec.
 
 ### Not in this git tree
 
@@ -102,10 +102,23 @@ Stock root compose does **not** mount `/root` or `/etc/openvpn` into the `goserv
 
 Treat the agent as a privileged management endpoint. Restrict network access to `vpnpro_main` (or an equivalent control plane) only.
 
+## Pull requests
+
+Product and documentation changes target **`master`**. That is the integration branch. `cursor/docs-node-agent-readmes-2955` is the pre-merge tip of PR #1 (`ba2919d`), not a second product line.
+
+Org ruleset **Protected branches** is active on `main`, `master`, and `develop` (read 2026-12-10 from this repo's ruleset `20763221`):
+
+- A pull request is required. Direct push, force-push, and deleting the branch are blocked.
+- Required approving reviews is **0**.
+- A pull request that contains unattributed commits needs an extra approval.
+- The integration that read the ruleset cannot bypass it (`current_user_can_bypass: never`).
+
+PR #1 added `.cursor/rules/no-merge-protected.mdc` and removed it in the same merge. That file is not in this tree. Removing it does not turn off the ruleset. Required reviews stay at 0, so GitHub will still accept a merge from an account that is allowed to merge. Ecosystem test mode still leaves merge and deploy to humans.
+
 ## Parts
 
 | Doc | Contents |
 | -- | -- |
-| [`goserver/README.md`](goserver/README.md) | Agent routes, auth, local side effects, propose-only hardenings |
+| [`goserver/README.md`](goserver/README.md) | Agent routes, call shapes, auth, local side effects, propose-only hardenings |
 | [`docs/DEPLOY.md`](docs/DEPLOY.md) | `start.sh`, compose, host files, image tags, `ipsec/` ownership |
 | [`ipsec/README.md`](ipsec/README.md) | Upstream IPsec image docs (+ Mobify note at top) |

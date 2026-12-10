@@ -35,7 +35,7 @@ bash start.sh
 | `./etc/ipsec.d/passwd` | `/etc/ipsec.d/passwd` | XAuth password hashes |
 | `./etc/ipsec.secrets` | `/etc/ipsec.secrets` | PSK material (agent **reads** PSK; does not rewrite this file on user create) |
 
-`prod.yml` must define at least: `env`, `storage_path`, `auth_password`, `logfile_path`, `http_server.address`.  
+`prod.yml` is what `MustLoad` reads. cleanenv requires `env`, `storage_path`, and `auth_password`. `http_server.address` defaults to `:8080` when omitted. `logfile_path` is on the struct, but the tag is misspelled `evn-required`, and the process never opens that path (JSON logs go to stdout).  
 With the stock mounts, `storage_path` should point at the directory that contains `ppp/`, `ipsec.d/`, and `ipsec.secrets` inside the container (typically `/etc`).
 
 Do not paste real `auth_password` values into git or tickets.
