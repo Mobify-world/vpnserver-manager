@@ -104,7 +104,7 @@ Treat the agent as a privileged management endpoint. Restrict network access to 
 
 ## Pull requests
 
-Product and documentation changes target **`master`**. That is the only long-lived branch.
+Product and documentation changes target **`master`**. That is the integration branch. `cursor/docs-node-agent-readmes-2955` is the pre-merge tip of PR #1 (`ba2919d`), not a second product line.
 
 Org ruleset **Protected branches** is active on `main`, `master`, and `develop` (read 2026-12-10 from this repo's ruleset `20763221`):
 
